@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c5ce7">
+<title>ماجراجویی نماد علمی | ریاضی نهم</title>
+<style>
+:root{--ink:#25234a;--purple:#6c5ce7;--pink:#fd79a8;--blue:#74b9ff;--mint:#55efc4;--gold:#ffeaa7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Tahoma,"Vazirmatn",sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#ffe4f0 0,transparent 28%),radial-gradient(circle at 90% 15%,#d8f3ff 0,transparent 30%),linear-gradient(135deg,#f5f0ff,#eefaff);padding:22px}
+.wrap{max-width:850px;margin:auto}
+.hero{text-align:center;padding:24px 12px 12px}
+.hero .emoji{font-size:42px}
+h1{font-size:clamp(25px,5vw,38px);margin:8px 0;color:#5143bd}
+.subtitle{color:#69658a;margin:8px 0 18px}
+.panel{background:#ffffffeb;border:2px solid #fff;border-radius:26px;padding:22px;box-shadow:0 15px 40px #5143bd18}
+.student{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+label{font-weight:bold;font-size:14px;display:block;margin-bottom:7px}
+input{width:100%;padding:14px;border:2px solid #e6e1ff;border-radius:14px;font:inherit;outline:none}
+input:focus{border-color:var(--purple)}
+button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:13px 22px;font-weight:bold;transition:.18s}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(100deg,#6c5ce7,#a29bfe);color:white;box-shadow:0 8px 18px #6c5ce744}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pill{padding:9px 14px;border-radius:30px;background:#f0edff;font-weight:bold}
+.timer{background:#fff0f5;color:#d63378}
+.track{height:11px;background:#eeeaff;border-radius:20px;overflow:hidden;margin:12px 0 20px}
+.track>div{height:100%;width:0;background:linear-gradient(90deg,#55efc4,#6c5ce7);transition:width .3s}
+.question{font-size:clamp(19px,4vw,25px);line-height:1.9;margin:14px 0 18px}
+.visual{font-size:40px;text-align:center;padding:10px;margin:0 auto 8px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:#f7f5ff;border:2px solid #e8e3ff;text-align:right;min-height:66px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.option:hover{border-color:#9b8cff;background:#f0edff}
+.option .letter{background:#ded8ff;color:#5143bd;border-radius:10px;padding:7px 10px}
+.option.correct{background:#e5fff5;border-color:#32c997}
+.option.wrong{background:#fff0f2;border-color:#ff7892}
+.feedback{min-height:35px;font-weight:bold;text-align:center;margin:14px 0 4px}
+.nextrow{text-align:center;margin-top:8px}
+.small{font-size:13px;color:#777392;line-height:1.8}
+.result{text-align:center}
+.score{font-size:56px;font-weight:bold;color:#5143bd;margin:8px}
+footer{text-align:center;color:#777392;font-size:14px;line-height:2;margin:22px 0 8px}
+.hidden{display:none!important}
+@media(max-width:600px){body{padding:12px}.panel{padding:16px;border-radius:20px}.student,.options{grid-template-columns:1fr}.hero{padding-top:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="emoji">🚀 🪐 ✨</div>
+ <h1>ماجراجویی نماد علمی</h1>
+ <p class="subtitle">آزمون بازی‌وار ریاضی نهم | ۱۰ پرسش چهارگزینه‌ای</p>
+</header>
+
+<section class="panel" id="start">
+ <h2>🌟 آماده‌ای دانشمند کوچولو؟</h2>
+ <p class="small">نامت را بنویس و بازی را شروع کن. هر سؤال اصلی ۴ امتیاز دارد؛ اگر اشتباه کنی، پاسخ را یاد می‌گیری و سؤال مشابه می‌گیری. فرصت‌های جبرانی به‌ترتیب ۳، ۲ و ۱ امتیاز دارند. برای هر سؤال ۳۰ ثانیه فرصت داری.</p>
+ <div class="student">
+  <div><label for="studentName">نام و نام خانوادگی دانش‌آموز</label><input id="studentName" autocomplete="name" placeholder="مثلاً: سارا احمدی"></div>
+  <div><label for="studentClass">کلاس</label><input id="studentClass" placeholder="مثلاً: نهم ۱"></div>
+ </div>
+ <button class="primary" id="startBtn">شروع ماجراجویی 🎮</button>
+ <p class="small">برای شنیدن صدای تشویق، صدای گوشی روشن باشد.</p>
+</section>
+
+<section class="panel hidden" id="game">
+ <div class="topline">
+  <span class="pill" id="qCount">سؤال ۱ از ۱۰</span>
+  <span class="pill timer" id="timer">⏱️ ۳۰ ثانیه</span>
+  <span class="pill" id="score">⭐ امتیاز: ۰</span>
+ </div>
+ <div class="track"><div id="progress"></div></div>
+ <div class="visual" id="visual">🔢</div>
+ <div class="question" id="question"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="nextrow"><button class="primary hidden" id="nextBtn">سؤال بعدی ←</button></div>
+</section>
+
+<section class="panel result hidden" id="result">
+ <div style="font-size:54px">🏆🎉</div>
+ <h2>آفرین! ماجراجویی تمام شد</h2>
+ <div id="studentResult"></div>
+ <div class="score" id="finalScore">۰ از ۱۰۰</div>
+ <p id="message"></p>
+ <button class="primary" onclick="location.reload()">شروع دوباره 🔄</button>
+ <p class="small">می‌توانی از این صفحه اسکرین‌شات بگیری و برای آموزگارت بفرستی.</p>
+</section>
+
+<footer>
+ <strong>آموزگار: راضیه چشمی</strong><br>
+ <span dir="ltr">@cheshme_raz</span>
+</footer>
+</div>
+<script>
+const questions = [
+ {icon:"🔬",q:"عدد ۵۲۰۰۰۰۰ را به نماد علمی بنویسید.",a:["۵٫۲ × ۱۰⁶","۵۲ × ۱۰⁵","۰٫۵۲ × ۱۰⁶","۵٫۲ × ۱۰⁵"],c:0,why:"۵٬۲۰۰٬۰۰۰ = ۵٫۲ × ۱۰⁶؛ عدد ده‌دهی باید بین ۱ و ۱۰ باشد."},
+ {icon:"🌍",q:"کدام عدد نمایش معمولیِ ۳٫۴ × ۱۰⁴ است؟",a:["۳۴۰","۳۴۰۰","۳۴۰۰۰","۳۴۰۰۰۰"],c:2,why:"۱۰⁴ یعنی ممیز را چهار رقم به راست می‌بریم: ۳۴۰۰۰."},
+ {icon:"🛰️",q:"عدد ۰٫۰۰۰۷۲ به کدام نماد علمی برابر است؟",a:["۷٫۲ × ۱۰⁻⁴","۷۲ × ۱۰⁻⁴","۷٫۲ × ۱۰⁴","۰٫۷۲ × ۱۰⁻³"],c:0,why:"برای رسیدن به ۷٫۲ ممیز چهار خانه به راست رفته؛ توان منفی ۴ است."},
+ {icon:"⚡",q:"حاصل (۲ × ۱۰³) × (۳ × ۱۰²) کدام است؟",a:["۵ × ۱۰⁵","۶ × ۱۰⁵","۶ × ۱۰⁶","۵ × ۱۰⁶"],c:1,why:"۲×۳=۶ و در ضرب توان‌ها جمع می‌شوند: ۱۰³×۱۰²=۱۰⁵."},
+ {icon:"🧪",q:"حاصل (۸ × ۱۰⁶) ÷ (۲ × ۱۰²) چیست؟",a:["۴ × ۱۰³","۴ × ۱۰⁴","۶ × ۱۰⁴","۴ × ۱۰⁸"],c:1,why:"۸÷۲=۴ و در تقسیم توان‌ها کم می‌شوند: ۱۰⁶÷۱۰²=۱۰⁴."},
+ {icon:"🌟",q:"کدام گزینه نماد علمیِ درستِ ۰٫۰۰۰۰۰۹۱ است؟",a:["۹٫۱ × ۱۰⁻⁵","۹۱ × ۱۰⁻⁶","۰٫۹۱ × ۱۰⁻⁵","۹٫۱ × ۱۰⁵"],c:0,why:"۰٫۰۰۰۰۰۹۱ = ۹٫۱ × ۱۰⁻⁶؟ دقت کن: ممیز ۶ خانه جابه‌جا می‌شود؛ پاسخ درست ۹٫۱ × ۱۰⁻⁶ است."},
+ {icon:"🧠",q:"در نماد علمی a × ۱۰ⁿ، کدام شرط برای a درست است؟",a:["a بزرگ‌تر یا مساوی ۱۰ است","a بین ۱ و ۱۰ است","a حتماً عدد صحیح است","a همیشه منفی است"],c:1,why:"ضریب a باید قدرمطلقی بین ۱ و ۱۰ داشته باشد؛ در این آزمون ضرایب مثبت‌اند."},
+ {icon:"🚀",q:"حاصل ۴٫۵ × ۱۰³ + ۲٫۵ × ۱۰³ کدام است؟",a:["۷ × ۱۰³","۶ × ۱۰⁶","۷ × ۱۰⁶","۲ × ۱۰³"],c:0,why:"توان‌ها برابرند؛ ضرایب را جمع می‌کنیم: (۴٫۵+۲٫۵)×۱۰³ = ۷×۱۰³."},
+ {icon:"🌌",q:"کدام عدد از همه بزرگ‌تر است؟",a:["۳ × ۱۰⁴","۹ × ۱۰³","۱٫۲ × ۱۰⁵","۸ × ۱۰⁴"],c:2,why:"۱٫۲ × ۱۰⁵ برابر ۱۲۰٬۰۰۰ است و از بقیه بزرگ‌تر است."},
+ {icon:"🏅",q:"حاصل (۱٫۲ × ۱۰⁵) × (۵ × ۱۰⁻²) چیست؟",a:["۶ × ۱۰³","۶ × ۱۰⁷","۶۰ × ۱۰³","۱۷ × ۱۰³"],c:0,why:"۱٫۲×۵=۶ و ۱۰⁵×۱۰⁻²=۱۰³؛ پس پاسخ ۶×۱۰³ است."}
+];
+// اصلاح پاسخ سؤال ششم: 9.1×10^-6
+questions[5].a=["۹٫۱ × ۱۰⁻⁶","۹۱ × ۱۰⁻⁶","۰٫۹۱ × ۱۰⁻⁵","۹٫۱ × ۱۰⁵"];
+questions[5].c=0;
+questions[5].why="۰٫۰۰۰۰۰۹۱ = ۹٫۱ × ۱۰⁻⁶؛ ممیز شش خانه به راست جابه‌جا می‌شود.";
+
+const practiceQuestions = [
+ {icon:"🧮",q:"عدد ۷۸۰۰۰۰۰ را به نماد علمی بنویسید.",a:["۷٫۸ × ۱۰⁶","۷۸ × ۱۰⁶","۷٫۸ × ۱۰⁵","۰٫۷۸ × ۱۰⁷"],c:0,why:"۷٬۸۰۰٬۰۰۰ = ۷٫۸ × ۱۰⁶."},
+ {icon:"🌎",q:"نمایش معمولیِ ۶٫۲ × ۱۰³ کدام است؟",a:["۶۲۰","۶۲۰۰","۶۲۰۰۰","۶۲"],c:1,why:"۱۰³ یعنی ممیز سه خانه به راست می‌رود: ۶۲۰۰."},
+ {icon:"💧",q:"عدد ۰٫۰۰۰۳۵ به نماد علمی کدام است؟",a:["۳٫۵ × ۱۰⁻⁴","۳۵ × ۱۰⁻⁴","۳٫۵ × ۱۰⁴","۰٫۳۵ × ۱۰⁻⁴"],c:0,why:"۰٫۰۰۰۳۵ = ۳٫۵ × ۱۰⁻⁴."},
+ {icon:"⚙️",q:"حاصل (۴ × ۱۰²) × (۲ × ۱۰³) چیست؟",a:["۶ × ۱۰⁵","۸ × ۱۰⁵","۸ × ۱۰⁶","۲ × ۱۰⁵"],c:1,why:"۴×۲=۸ و توان‌ها جمع می‌شوند: ۱۰²×۱۰³=۱۰⁵."},
+ {icon:"🔭",q:"حاصل (۹ × ۱۰⁷) ÷ (۳ × ۱۰²) چیست؟",a:["۳ × ۱۰⁵","۳ × ۱۰⁹","۶ × ۱۰⁵","۳ × ۱۰⁴"],c:0,why:"۹÷۳=۳ و ۷−۲=۵؛ پس ۳×۱۰⁵."},
+ {icon:"✨",q:"نماد علمیِ ۰٫۰۰۰۰۴۶ کدام است؟",a:["۴٫۶ × ۱۰⁻⁵","۴۶ × ۱۰⁻⁵","۴٫۶ × ۱۰⁵","۰٫۴۶ × ۱۰⁻⁴"],c:0,why:"۰٫۰۰۰۰۴۶ = ۴٫۶ × ۱۰⁻⁵."},
+ {icon:"📐",q:"در نماد علمی، ضریب a باید چه شرطی داشته باشد؟",a:["۱ ≤ a < ۱۰","a > ۱۰","a = ۰","a همیشه منفی باشد"],c:0,why:"ضریب باید بزرگ‌تر یا مساوی ۱ و کوچک‌تر از ۱۰ باشد."},
+ {icon:"➕",q:"حاصل ۲٫۳ × ۱۰⁴ + ۳٫۷ × ۱۰⁴ کدام است؟",a:["۶ × ۱۰⁴","۶ × ۱۰⁸","۵ × ۱۰⁴","۱ × ۱۰⁴"],c:0,why:"توان‌ها برابرند؛ ضرایب جمع می‌شوند: ۲٫۳+۳٫۷=۶."},
+ {icon:"🌠",q:"کدام عدد بزرگ‌تر است؟",a:["۲ × ۱۰⁵","۷ × ۱۰⁴","۹ × ۱۰³","۸ × ۱۰⁴"],c:0,why:"۲×۱۰⁵ برابر ۲۰۰٬۰۰۰ است و از بقیه بزرگ‌تر است."},
+ {icon:"🏅",q:"حاصل (۲٫۵ × ۱۰⁴) × (۴ × ۱۰⁻¹) چیست؟",a:["۱ × ۱۰⁴","۱ × ۱۰³","۶٫۵ × ۱۰³","۱ × ۱۰⁵"],c:0,why:"۲٫۵×۴=۱۰ و ۱۰⁴×۱۰⁻¹=۱۰³؛ ۱۰×۱۰³ را به نماد علمی می‌نویسیم: ۱×۱۰⁴."}
+];
+
+let index=0,points=0,timeLeft=30,timerId=null,locked=false;
+let stage="main",retryCount=0,questionNow=null;
+const $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+$("startBtn").addEventListener("click",()=>{
+ if(!$("studentName").value.trim()){ $("studentName").focus(); alert("لطفاً نام و نام خانوادگی را وارد کن."); return; }
+ $("start").classList.add("hidden"); $("game").classList.remove("hidden"); render();
+});
+function render(){
+ locked=false;timeLeft=30;$("feedback").textContent="";$("nextBtn").classList.add("hidden");
+ questionNow=stage==="main"?questions[index]:practiceQuestions[index];
+ $("qCount").textContent=stage==="main"?`سؤال ${fa(index+1)} از ۱۰`:`تمرین جبرانی ${fa(index+1)} از ۱۰`;
+ $("timer").textContent=`⏱️ ${fa(timeLeft)} ثانیه`;$("score").textContent=`⭐ امتیاز: ${fa(points)}`;
+ $("progress").style.width=`${(index+(stage==="retry"?.5:0))*10}%`;
+ $("visual").textContent=questionNow.icon;$("question").textContent=questionNow.q;
+ $("options").innerHTML="";
+ questionNow.a.forEach((v,i)=>{
+  const b=document.createElement("button");b.className="option";
+  b.innerHTML=`<span class="letter">${["الف","ب","پ","ت"][i]}</span><span>${v}</span>`;
+  b.addEventListener("click",()=>choose(i,b));$("options").appendChild(b);
+ });
+ clearInterval(timerId);timerId=setInterval(()=>{timeLeft--;$("timer").textContent=`⏱️ ${fa(timeLeft)} ثانیه`;if(timeLeft<=0){clearInterval(timerId);timeout();}},1000);
+}
+function showCorrect(){
+ [...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===questionNow.c)b.classList.add("correct");});
+}
+function explain(text){
+ const d=document.createElement("div");d.className="small";d.style.marginTop="7px";d.textContent=text;$("feedback").appendChild(d);
+}
+function choose(choice,button){
+ if(locked)return;locked=true;clearInterval(timerId);
+ const right=choice===questionNow.c;
+ showCorrect();
+ if(right){
+  const earned=stage==="main"?4:Math.max(0,4-retryCount);
+  points+=earned;
+  $("feedback").textContent=stage==="main"?`آفرین! پاسخ درست بود؛ ${fa(4)} امتیاز گرفتی 👏🎉`:`آفرین! پاسخ تمرینی درست بود؛ ${fa(earned)} امتیاز گرفتی 👏`;
+  $("feedback").style.color="#159b72";clap();explain(questionNow.why);
+  $("nextBtn").textContent=stage==="main"?"سؤال بعدی ←":(index===9?"دیدن کارنامه 🏆":"رفتن به سؤال بعدی ←");
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").onclick=()=>advance();
+ } else {
+  button.classList.add("wrong");
+  if(stage==="main"){
+   stage="retry";retryCount=1;
+   $("feedback").textContent="اشکالی ندارد! اول راه‌حل را یاد بگیریم، بعد یک سؤال مشابه حل کن. 💡";
+   $("feedback").style.color="#bd5b26";explain("پاسخ درست: "+questionNow.a[questionNow.c]+". "+questionNow.why);
+   $("nextBtn").textContent="متوجه شدم؛ سؤال مشابه را بده";
+   $("nextBtn").classList.remove("hidden");
+   $("nextBtn").onclick=()=>render();
+  } else {
+   const earned=Math.max(0,4-retryCount);
+   $("feedback").textContent="هنوز تمرین بیشتری لازم است. پاسخ درست را مرور کن و فرصت بعدی را امتحان کن. 🌱";
+   $("feedback").style.color="#bd5b26";explain("پاسخ درست: "+questionNow.a[questionNow.c]+". "+questionNow.why);
+   retryCount++;
+   if(retryCount<=3){
+    $("nextBtn").textContent=`فرصت بعدی (امتیاز این فرصت: ${fa(Math.max(0,4-retryCount))})`;
+    $("nextBtn").classList.remove("hidden");
+    $("nextBtn").onclick=()=>render();
+   } else {
+    $("nextBtn").textContent=index===9?"دیدن کارنامه 🏆":"رفتن به سؤال بعدی ←";
+    $("nextBtn").classList.remove("hidden");
+    $("nextBtn").onclick=()=>advance();
+   }
+  }
+ }
+ $("score").textContent=`⭐ امتیاز: ${fa(points)}`;
+}
+function timeout(){
+ if(locked)return;locked=true;showCorrect();
+ if(stage==="main"){
+  stage="retry";retryCount=1;
+  $("feedback").textContent="زمان تمام شد! پاسخ را یاد بگیر و یک سؤال مشابه حل کن. ⏰";
+  explain("پاسخ درست: "+questionNow.a[questionNow.c]+". "+questionNow.why);
+  $("nextBtn").textContent="رفتن به سؤال مشابه";$("nextBtn").classList.remove("hidden");$("nextBtn").onclick=()=>render();
+ }else{
+  $("feedback").textContent="زمان تمام شد؛ پاسخ درست را مرور کن. ⏰";
+  explain("پاسخ درست: "+questionNow.a[questionNow.c]+". "+questionNow.why);
+  retryCount++;
+  $("nextBtn").textContent=retryCount<=3?"فرصت بعدی":"رفتن به سؤال بعدی";
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").onclick=()=>retryCount<=3?render():advance();
+ }
+}
+function advance(){
+ clearInterval(timerId);index++;stage="main";retryCount=0;
+ if(index>=10)finish();else render();
+}
+function finish(){
+ clearInterval(timerId);$("game").classList.add("hidden");$("result").classList.remove("hidden");
+ $("studentResult").textContent=`دانش‌آموز: ${$("studentName").value.trim()} | کلاس: ${$("studentClass").value.trim()||"—"}`;
+ $("finalScore").textContent=`${fa(points)} امتیاز`;
+ $("message").textContent=points>=32?"درخشان بودی! به دانشمند نماد علمی تبدیل شدی! 🌟":points>=20?"آفرین به تلاشت! با کمی تمرین بهتر هم می‌شوی. 💜":"تلاش خوبی بود؛ پاسخ‌ها را مرور کن و دوباره بازی کن. 🌱";
+ $("progress").style.width="100%";
+}
+function clap(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  const ctx=new AudioCtx();if(ctx.state==="suspended")ctx.resume();
+  for(let k=0;k<7;k++){
+   const start=ctx.currentTime+k*.085,dur=.045;
+   const buffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*dur),ctx.sampleRate);
+   const data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2);
+   const src=ctx.createBufferSource();src.buffer=buffer;
+   const filter=ctx.createBiquadFilter();filter.type="highpass";filter.frequency.value=900+Math.random()*900;
+   const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.28,start+.006);gain.gain.exponentialRampToValueAtTime(.0001,start+dur);
+   src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start(start);src.stop(start+dur);
+  }
+  setTimeout(()=>ctx.close(),1100);
+ }catch(e){}
+}
+</script>
+</body>
+</html>
