@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ماجراجویی ریاضی | فصل چهارم نهم</title>
+<style>
+:root{--ink:#172554;--blue:#3157b7;--pale:#eef3ff;--gold:#ffcf66;--green:#16794b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#edf4ff,#fff7e8);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+main{max-width:760px;margin:auto;padding:16px}.panel{background:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 28px #20345b18;margin:12px 0}
+h1,h2,p{line-height:1.8}h1{font-size:1.5rem;margin:5px 0}h2{font-size:1.15rem}
+input,button{font:inherit}input[type=text],input[type=number]{width:100%;padding:13px;border:2px solid #cbd5e1;border-radius:12px;margin:6px 0;background:#fff;color:#111827}
+button{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:white;cursor:pointer;margin:5px;touch-action:manipulation}
+button.secondary{background:#e8edfb;color:#20356e}button.good{background:var(--green)}button:disabled{opacity:.5}
+.primary{width:100%;font-weight:bold;font-size:1.05rem;padding:15px}.muted{color:#64748b;font-size:.9rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.math{direction:ltr!important;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:3px;font-family:Georgia,"Times New Roman",serif;font-size:1.18em;color:#111827;white-space:nowrap}
+.pow{direction:ltr;unicode-bidi:isolate;display:inline-block;position:relative;vertical-align:baseline;padding-right:.46em;line-height:1.15}
+.pow .base{display:inline-block;font-size:1em;line-height:1;vertical-align:baseline}
+.pow .exp{position:absolute;right:0;left:auto;top:-.52em;font-size:.62em;line-height:1;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-weight:400}
+.frac{display:inline-flex;vertical-align:middle;direction:ltr;flex-direction:column;align-items:stretch;text-align:center;line-height:1.05;margin:0 4px;color:#111}
+.frac .num{display:block;border-bottom:1.5px solid #111;padding:0 8px 3px;text-align:center}
+.frac .den{display:block;padding:3px 8px 0;text-align:center}
+.choice{direction:ltr!important;text-align:center}
+.tile{direction:ltr;unicode-bidi:isolate}
+.feedback{direction:rtl}.feedback .math{direction:ltr!important;unicode-bidi:isolate;direction:ltr!important}
+.rad{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;gap:0}.rad .coef{order:0;display:inline-block;margin-right:3px}.rad .symbol{order:1;display:inline-block;font-size:1.55em;line-height:1;align-self:center;margin-right:-2px}.rad .inside{order:2;display:inline-block;border-top:1.5px solid #111;padding:1px 4px 0 2px;margin-left:0;line-height:1.15;min-width:.45em}
+.frac{display:inline-flex;vertical-align:middle;direction:ltr;flex-direction:column;align-items:stretch;text-align:center;line-height:1.15;margin:0 4px;color:#111}.frac .num{border-bottom:1.5px solid #111;padding:0 7px 3px}.frac .den{padding:3px 7px 0}
+.blank{display:inline-block;width:86px;min-width:72px;padding:8px!important;text-align:center;direction:ltr}
+.choice{display:block;width:100%;text-align:right;background:#f0f4ff;color:#172554;border:2px solid #dbe4ff;margin:8px 0}.choice.selected{border-color:#3157b7;background:#dfe8ff}
+.feedback{padding:12px;border-radius:12px;margin-top:12px;background:#f1f5f9}.hide{display:none!important}.progress{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden}.progress>div{height:100%;background:#3157b7;width:0}
+.tile{background:#f0f4ff;color:#172554;border:2px solid #cbd5e1;min-width:64px}.puzzle-slots,.puzzle-pool{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.puzzle-slots .drop-slot{background:#fff;border:2px dashed #8295bd;color:#172554;min-width:54px;min-height:54px}.puzzle-slots .drop-slot.filled{background:#e5f7ed;border-style:solid;border-color:#39a36e}.puzzle-token.selected{background:#ffefc2;border-color:#d49b00}.equation-puzzle{display:flex;direction:ltr;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0;font-size:1.55rem;color:#111827}.drop-slot{width:58px;height:54px;border:2px dashed #7b8db8;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:#f8faff}.drop-slot.filled{border-style:solid;background:#e4f6ec}.drag-token{touch-action:none;user-select:none;min-width:58px;font-size:1.35rem;background:#e8edfb;color:#172554;border:2px solid #9aabd5}.drag-token.used{opacity:.45}.tile.selected{background:#ffefc2;border-color:#e6a700}.tile.done{background:#d9f7e8;border-color:#39a36e}
+#game{display:none}.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.small{font-size:.88rem}
+</style>
+</head>
+<body>
+<main>
+<section id="start" class="panel">
+<h1>🗝️ ماجراجویی ریاضی؛ راز دروازه‌های توان و ریشه</h1><p class="muted">آموزگار: راضیه چشمی | شناسه: @cheshme_raz</p>
+<p>برای ورود، نام و نام خانوادگی و کلاس را بنویس.</p>
+<div id="entryForm">
+<label>نام و نام خانوادگی</label><input id="studentName" type="text" autocomplete="name" required placeholder="مثلاً سارا احمدی">
+<label>کلاس</label><input id="studentClass" type="text" required placeholder="مثلاً ۹/۲">
+<button id="startBtn" class="primary" type="button">شروع بازی 🚀</button>
+</div>
+<p class="muted">آموزگار: راضیه چشمی</p><p class="muted">راهنما: برای عدد اعشاری از نقطه استفاده کن؛ مثل 2.5. برای توان منفی از دکمهٔ − کنار کادر کمک بگیر.</p>
+</section>
+<section id="game" class="panel">
+<div class="topline"><b id="who"></b><span>مرحله <b id="stepNo">۱</b> از ۲۰</span><span>امتیاز: <b id="score">۰</b></span></div>
+<div class="progress"><div id="bar"></div></div>
+<h2 id="qTitle"></h2><div id="question"></div><div id="answerArea"></div>
+<div id="feedback" class="feedback hide" aria-live="polite"></div>
+<button id="checkBtn" class="primary">ثبت پاسخ</button>
+<button id="nextBtn" class="primary hide">مرحله بعدی ←</button>
+</section>
+<section id="finish" class="panel hide"><h1>🎉 آفرین!</h1><p id="resultText"></p><button class="primary" onclick="location.reload()">بازی دوباره با سؤال‌های تازه</button></section>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let student="",klass="",idx=0,score=0,answered=false,selection=[],matchState={},orderState=[];
+let remedialDone=false,remedialAttempt=0;
+const P=(base,exp)=>`<span class="math"><span class="pow"><span class="base">${base}</span><span class="exp">${exp}</span></span></span>`;
+const F=(num,den)=>`<span class="math"><span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span></span>`;
+const R=(coef,inside)=>`<span class="math"><span class="rad"><span class="coef">${coef||""}</span><span class="symbol">√</span><span class="inside">${inside}</span></span></span>`;
+const remedials=[
+ {q:`حاصل ${P("۲","−۲")} کدام است؟`,opts:[F("۱","۴"),"−۴","۴"],ans:0,why:`توان منفی یعنی معکوس؛ ${P("۲","−۲")} = ${F("۱","۲²")} = ${F("۱","۴")}.`},
+ {q:`اگر ${P("۳","x")} = ${F("۱","۲۷")} باشد، x چند است؟`,opts:["−۳","۳","−۲"],ans:0,why:`${F("۱","۲۷")} = ${P("۳","−۳")}، پس x = −۳.`},
+ {q:"نماد علمی عدد ۰٫۰۰۰۶ را انتخاب کن.",opts:[`${P("۱۰","−۴")} × ۶`,`۶ × ${P("۱۰","۴")}`,`۶۰ × ${P("۱۰","−۴")}`],ans:0,why:`ضریب ۶ و توان منفی ۴ است؛ ${"۶ × "}${P("۱۰","−۴")}.`},
+ {q:"عددها را از کوچک به بزرگ مرتب کن: ۰٫۴، ۰٫۰۴، ۰٫۴۴",opts:["۰٫۰۴، ۰٫۴، ۰٫۴۴","۰٫۴۴، ۰٫۴، ۰٫۰۴","۰٫۴، ۰٫۰۴، ۰٫۴۴"],ans:0,why:"ابتدا دهم‌ها و سپس صدم‌ها را مقایسه کن."},
+ {q:`ریشه سوم عدد −۲۷ کدام است؟`,opts:["−۳","۳","−۹"],ans:0,why:`(−۳) × (−۳) × (−۳) = −۲۷؛ پس ریشه سوم برابر −۳ است.`},
+ {q:`حاصل ${P("۴","۲")} و ${P("۲","۳")} به‌ترتیب کدام است؟`,opts:["۱۶ و ۸","۸ و ۱۶","۶ و ۵"],ans:0,why:`${P("۴","۲")} = ۱۶ و ${P("۲","۳")} = ۸.`},
+ {q:`برای ساختن ${P("۲","۳")} × ${P("۲","۲")} کدام توان را می‌گذاریم؟`,opts:["۵","۶","۱"],ans:0,why:"در ضرب توان‌های هم‌پایه، توان‌ها جمع می‌شوند: ۳ + ۲ = ۵."},
+ {q:"ریشه دوم اصلی ۱۰۰ کدام است؟",opts:["۱۰","−۱۰","۲۰"],ans:0,why:"۱۰ × ۱۰ = ۱۰۰ و ریشه دوم اصلی نامنفی است."},
+ {q:`برای گویا کردن مخرج ${F("۲",R("","۵"))} در چه چیزی ضرب می‌کنیم؟`,opts:[`${F(R("","۵"),R("","۵"))}`,"۵/۵",`${F(R("","۲"),R("","۲"))}`],ans:0,why:`صورت و مخرج را در ${F(R("","۵"),R("","۵"))} ضرب می‌کنیم تا مخرج گویا شود.`},
+ {q:`اگر ∛x = ۵ باشد، x چند است؟`,opts:["۱۲۵","۲۵","۱۵"],ans:0,why:`x = ${P("۵","۳")} = ۱۲۵.`},
+ {q:`حاصل ${P("۴","−۱")} کدام است؟`,opts:[F("۱","۴"),"−۴","۴"],ans:0,why:`${P("۴","−۱")} = ${F("۱","۴")}.`},
+ {q:`اگر ${P("۲","x")} = ${F("۱","۳۲")} باشد، x چند است؟`,opts:["−۵","۵","−۳"],ans:0,why:`${F("۱","۳۲")} = ${P("۲","−۵")}؛ پس x = −۵.`},
+ {q:`نماد علمی عدد ۷۲۰۰۰۰ را انتخاب کن.`,opts:[`۷٫۲ × ${P("۱۰","۵")}`,`۷۲ × ${P("۱۰","۵")}`,`۷٫۲ × ${P("۱۰","−۵")}`],ans:0,why:`۷۲۰۰۰۰ = ۷٫۲ × ${P("۱۰","۵")}؛ ضریب باید بین ۱ و ۱۰ باشد.`},
+ {q:"کدام ترتیب از کوچک به بزرگ درست است؟ ۰٫۰۸، ۰٫۸، ۰٫۱۸",opts:["۰٫۰۸، ۰٫۱۸، ۰٫۸","۰٫۸، ۰٫۱۸، ۰٫۰۸","۰٫۱۸، ۰٫۰۸، ۰٫۸"],ans:0,why:"۰٫۰۸ < ۰٫۱۸ < ۰٫۸."},
+ {q:"ریشه سوم ۶۴ کدام است؟",opts:["۴","۸","۱۶"],ans:0,why:`${P("۴","۳")} = ۶۴؛ پس ریشه سوم ۶۴ برابر ۴ است.`},
+ {q:`حاصل ${P("۳","۲")} و ${P("۲","۴")} به‌ترتیب کدام است؟`,opts:["۹ و ۱۶","۶ و ۸","۶ و ۱۶"],ans:0,why:`${P("۳","۲")} = ۹ و ${P("۲","۴")} = ۱۶.`},
+ {q:`در ${P("(","۵²)³","")} توان نهایی چند است؟`,opts:["۶","۵","۹"],ans:0,why:"در توانِ توان، توان‌ها ضرب می‌شوند: ۲ × ۳ = ۶."},
+ {q:"ریشه دوم اصلی ۱۹۶ کدام است؟",opts:["۱۴","−۱۴","۲۸"],ans:0,why:"۱۴ × ۱۴ = ۱۹۶؛ ریشه دوم اصلی ۱۴ است."},
+ {q:`برای گویا کردن مخرج ${F("۳",R("","۲"))} در چه چیزی ضرب می‌کنیم؟`,opts:[`${F(R("","۲"),R("","۲"))}`,"۲/۲",`${F(R("","۳"),R("","۳"))}`],ans:0,why:`صورت و مخرج را در ${F(R("","۲"),R("","۲"))} ضرب می‌کنیم.`},
+ {q:`حاصل ۲${R("","۳")} + ۶${R("","۳")} کدام است؟`,opts:[`۸${R("","۳")}`,`۱۲${R("","۳")}`,`۸${R("","۶")}`],ans:0,why:`رادیکال‌ها هم‌نوع‌اند؛ ضریب‌ها جمع می‌شوند: ۲ + ۶ = ۸، پس ۸${R("","۳")}.`}
+];
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+const persianize=s=>String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+const typeset=s=>String(s)
+ .replace(/([۰-۹0-9A-Za-zx]+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/g,(_,b,e)=>`<span class="pow"><span class="base">${b}</span><span class="exp">${e.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,d=>"۰۱۲۳۴۵۶۷۸۹"["⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d)]).replace("⁻","−").replace("⁺","+")}</span></span>`)
+ .replace(/([۰-۹0-9]+)\/([۰-۹0-9]+)/g,(_,n,d)=>`<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tasks=[
+{title:"درست یا نادرست؛ توان منفی",kind:"choice",q:'حاصل <span class="math"><span class="pow"><span class="base">۲</span><sup class="exp">−۳</sup></span></span> برابر <span class="math">−۸</span> است.',opts:["درست","نادرست"],ans:1,ex:'توان منفی یعنی معکوس: <span class="math"><span class="pow"><span class="base">۲</span><sup class="exp">−۳</sup></span> = <span class="frac"><span class="num">۱</span><span class="den">۲³</span></span> = <span class="frac"><span class="num">۱</span><span class="den">۸</span></span></span>.'},
+{title:"کشف توان مجهول",kind:"input",q:'عدد <span class="math"><span class="pow"><span class="base">۵</span><sup class="exp">x</sup></span></span> برابر <span class="math"><span class="frac"><span class="num">۱</span><span class="den">۱۲۵</span></span></span> است. مقدار x را پیدا کن.',ans:"-3",ex:'چون <span class="math">۱۲۵ = ۵³</span> است، پس <span class="math"><span class="frac"><span class="num">۱</span><span class="den">۱۲۵</span></span> = <span class="pow"><span class="base">۵</span><sup class="exp">−۳</sup></span></span>؛ بنابراین <span class="math">x = −۳</span>.'},
+{title:"نماد علمی؛ ضریب و توان",kind:"scientific",q:'عدد ۰٫۰۰۰۰۷۲ را به نماد علمی تبدیل کن. ضریب و توان هر دو با تو نوشته می‌شوند.',coef:"7.2",power:"-5",ex:"۰٫۰۰۰۰۷۲ = ۷٫۲ × ۱۰⁻⁵. ممیز را با نقطه (.) وارد کن."},
+{title:"مرتب‌سازی اعداد",kind:"sort",q:"عددها را از کوچک به بزرگ لمس کن. گزینه‌ها هر بار جابه‌جا می‌شوند.",items:["0.7","0.07","0.707","0.77"],sorted:["0.07","0.7","0.707","0.77"],ex:"از چپ به راست ارزش مکانی رقم‌ها را مقایسه کن."},
+{title:"ریشه سوم",kind:"choice",q:'مقدار <span class="math">∛(−۶۴)</span> کدام است؟',opts:["−۴","۴","−۸","۸"],ans:0,ex:"چون (−۴)×(−۴)×(−۴)=−۶۴، ریشه سوم برابر −۴ است."},
+{title:"وصل‌کردنی؛ عبارت و پاسخ",kind:"match",q:"هر عبارت را به پاسخ درست وصل کن. ابتدا یک عبارت و سپس پاسخ متناظر را لمس کن.",left:["۲³","۳²","۱۰⁻¹"],right:["۰٫۱","۹","۸"],pairs:[2,1,0],ex:"۲³=۸، ۳²=۹ و ۱۰⁻¹=۰٫۱."},
+{title:"تقسیم توان‌های هم‌پایه",kind:"choice",q:'حاصل <span class="math">۲<sup>۵</sup> ÷ ۲<sup>۲</sup></span> کدام است؟',opts:["۸","۴","۱۶","۳۲"],ans:0,ex:"در تقسیم توان‌های هم‌پایه، توان‌ها از هم کم می‌شوند: ۵ − ۲ = ۳؛ پس ۲³ = ۸."},
+{title:"ریشه‌گیری و ساده‌سازی",kind:"input",q:'حاصل <span class="math">√(۸۱)</span> را بنویس.',ans:"9",ex:"ریشه دوم اصلی ۸۱ برابر ۹ است؛ چون ۹²=۸۱."},
+{title:"کسر و گویا کردن مخرج",kind:"choice",q:'برای گویا کردن مخرج <span class="math"><span class="frac"><span class="num">۱</span><span class="den">√۵</span></span></span> در صورت و مخرج در چه چیزی ضرب می‌کنیم؟',opts:['<span class="math">√۵</span>','<span class="math">۵</span>','<span class="math"><span class="frac"><span class="num">۱</span><span class="den">۵</span></span></span>','<span class="math">√۲</span>'],ans:0,ex:'صورت و مخرج را در √۵ ضرب می‌کنیم: <span class="math"><span class="frac"><span class="num">۱</span><span class="den">√۵</span></span> × <span class="frac"><span class="num">√۵</span><span class="den">√۵</span></span> = <span class="frac"><span class="num">√۵</span><span class="den">۵</span></span></span>.'},
+{title:"مفهوم ریشه سوم",kind:"input",q:'اگر <span class="math">∛x = ۳</span> باشد، x چند است؟',ans:"27",ex:"با به توان ۳ رساندن دو طرف: x=۳³=۲۷."},
+{title:"قانون تقسیم توان‌ها",kind:"choice",q:'حاصل <span class="math">۶⁵ ÷ ۶²</span> کدام است؟',opts:['۶³','۶⁷','۶¹⁰','۶²'],ans:0,ex:"در تقسیم توان‌های هم‌پایه، توان‌ها از هم کم می‌شوند: ۵−۲=۳."},
+{title:"توانِ توان",kind:"input",q:'حاصل <span class="math">(۲³)²</span> را به صورت یک توان از ۲ بنویس؛ فقط توان را وارد کن.',ans:"6",ex:"در توانِ توان، توان‌ها ضرب می‌شوند: ۳×۲=۶."},
+{title:"نماد علمی عدد بزرگ",kind:"scientific",q:'عدد ۵۶۰۰۰۰ را به نماد علمی تبدیل کن؛ ضریب و توان را وارد کن.',coef:"5.6",power:"5",ex:"۵۶۰۰۰۰ = ۵٫۶ × ۱۰⁵؛ ضریب باید بین ۱ و ۱۰ باشد."},
+{title:"جمع رادیکال‌های هم‌نوع",kind:"choice",q:'حاصل <span class="math"><span class="rad"><span class="coef">۳</span><span class="symbol">√</span><span class="inside">۲</span></span> + <span class="rad"><span class="coef">۵</span><span class="symbol">√</span><span class="inside">۲</span></span></span> کدام است؟',opts:['<span class="math"><span class="rad"><span class="coef">۸</span><span class="symbol">√</span><span class="inside">۲</span></span></span>','<span class="math"><span class="rad"><span class="coef">۱۵</span><span class="symbol">√</span><span class="inside">۲</span></span></span>','<span class="math"><span class="rad"><span class="coef">۸</span><span class="symbol">√</span><span class="inside">۴</span></span></span>','<span class="math"><span class="rad"><span class="coef">۲</span><span class="symbol">√</span><span class="inside">۲</span></span></span>'],ans:0,ex:'چون رادیکال‌ها هم‌نوع‌اند، ضریب‌ها جمع می‌شوند و خود رادیکال ثابت می‌ماند: ۳√۲ + ۵√۲ = ۸√۲.'},
+{title:"ریشه دوم عدد",kind:"input",q:'حاصل <span class="math">√(۱۴۴)</span> را وارد کن.',ans:"12",ex:"چون ۱۲×۱۲=۱۴۴، ریشه دوم اصلی ۱۴۴ برابر ۱۲ است."},
+{title:"مرتب‌سازی توان‌ها",kind:"sort",q:"مقادیر را از کوچک به بزرگ مرتب کن.",items:["۲³","۲¹","۲⁴","۲²"],sorted:["۲¹","۲²","۲³","۲⁴"],ex:"مقادیر به‌ترتیب ۲، ۴، ۸ و ۱۶ هستند."},
+{title:"وصل‌کردنی؛ توان و مقدار",kind:"match",q:"هر توان را به مقدارش وصل کن.",left:["۲⁴","۵²","۳³"],right:["۲۵","۲۷","۱۶"],pairs:[2,0,1],ex:"۲⁴=۱۶، ۵²=۲۵ و ۳³=۲۷."},
+{title:"جورچین کامل عبارت",kind:"puzzle",q:"همهٔ کارت‌های عدد و علامت را انتخاب کن و در جای درست بچین تا تساوی ۴ + ۳ = ۷ ساخته شود.",ex:"ابتدا ۴ و ۳ را با علامت جمع ترکیب می‌کنیم؛ حاصل ۷ است.",puzzleTarget:["۴","+","۳","=","۷"],puzzleTokens:["=","۷","۳","+","۴"]},
+{title:"گویا کردن مخرج",kind:"choice",q:'پس از گویا کردن مخرج <span class="math"><span class="frac"><span class="num">۲</span><span class="den">√۳</span></span></span>، مخرج کدام می‌شود؟',opts:['۳','√۳','۲√۳','۶'],ans:0,ex:"صورت و مخرج را در √۳ ضرب می‌کنیم؛ مخرج √۳×√۳=۳ می‌شود."},
+{title:"توان منفی و عدد اعشاری",kind:"input",q:'حاصل <span class="math">۱۰⁻²</span> را به صورت عدد اعشاری بنویس. ممیز را با نقطه وارد کن.',ans:"0.01",ex:"۱۰⁻²=۱/۱۰۰=۰٫۰۱؛ توان منفی یعنی معکوس."}
+];
+function render(){
+ const t=tasks[idx];answered=false;selection=[];matchState={};orderState=[];
+ $("stepNo").textContent=fa(idx+1);$("score").textContent=fa(score);$("bar").style.width=(idx/20*100)+"%";
+ $("qTitle").textContent=t.title;$("question").innerHTML="<p>"+typeset(t.q)+"</p>";$("answerArea").innerHTML="";$("feedback").classList.add("hide");
+ $("checkBtn").classList.remove("hide");$("checkBtn").disabled=false;$("nextBtn").classList.add("hide");
+ const area=$("answerArea");
+ if(t.kind==="choice"){t._opts=shuffle(t.opts.map((v,i)=>({v,i})));t._pick=null;t._opts.forEach(o=>{let b=document.createElement("button");b.className="choice";b.type="button";b.innerHTML=typeset(o.v);b.onclick=()=>{t._pick=o.i;area.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};area.appendChild(b)})}
+ if(t.kind==="input"){area.innerHTML='<div class="row"><input id="typed" type="text" inputmode="decimal" autocomplete="off" class="blank" placeholder="پاسخ"><button type="button" class="secondary" id="minusBtn">− افزودن منفی</button></div><p class="muted">برای عدد منفی، دکمهٔ منفی را بزن. برای اعشار از نقطه استفاده کن.</p>';$("minusBtn").onclick=()=>{let el=$("typed");el.value=el.value.startsWith("-")?el.value.slice(1):"-"+el.value;el.focus()}}
+ if(t.kind==="scientific"){area.innerHTML='<div class="math" style="font-size:1.35em"> <input id="coef" type="text" inputmode="decimal" class="blank" placeholder="ضریب"> × <span class="pow"><span class="base">۱۰</span><sup><input id="power" type="text" inputmode="text" class="blank" placeholder="توان"></span></span></div><div class="row"><button type="button" class="secondary" id="minusPower">− برای توان</button></div><p class="muted">ضریب را با نقطه بنویس؛ توان منفی را با دکمهٔ منفی وارد کن.</p>';$("minusPower").onclick=()=>{let el=$("power");el.value=el.value.startsWith("-")?el.value.slice(1):"-"+el.value;el.focus()}}
+ if(t.kind==="sort"||t.kind==="order"){t._shown=shuffle(t.items);area.innerHTML='<p class="muted">به ترتیب درست لمس کن:</p><div id="tiles" class="row"></div><p id="chosen" class="math"></p><button type="button" class="secondary" id="undo">پاک کردن ترتیب</button>';t._shown.forEach((v)=>{let b=document.createElement("button");b.type="button";b.className="tile";b.textContent=persianize(v);b.onclick=()=>{if(!b.disabled){selection.push(v);b.disabled=true;b.classList.add("done");$("chosen").textContent=selection.join("  ←  ")}};$("tiles").appendChild(b)});$("undo").onclick=()=>{selection=[];render()}}
+ if(t.kind==="puzzle"){
+   t._tokens=shuffle(t.puzzleTokens||["۳","+","۲","=","۵"]);
+   t._placed=Array(t._tokens.length).fill("");t._active=null;
+   area.innerHTML='<p class="muted">همهٔ عددها و علامت‌ها در اختیار توست. یک کارت را انتخاب کن و سپس جای آن را در ردیف بالا لمس کن.</p><div class="puzzle-slots" id="puzzleSlots"></div><div class="puzzle-pool" id="puzzlePool"></div><p id="puzzleHint" class="muted">همهٔ کارت‌ها را در ترتیب درست بچین.</p><button type="button" class="secondary" id="clearPuzzle">پاک کردن چیدمان</button>';
+   const slots=$("puzzleSlots"),pool=$("puzzlePool");
+   t._tokens.forEach((v,i)=>{let b=document.createElement("button");b.type="button";b.className="tile puzzle-token";b.textContent=persianize(v);b.dataset.index=i;b.onclick=()=>{t._active=i;pool.querySelectorAll("button").forEach(x=>x.classList.toggle("selected",Number(x.dataset.index)===i));$("puzzleHint").textContent="حالا جای این کارت را در ردیف بالا انتخاب کن."};pool.appendChild(b)});
+   t._placed.forEach((v,i)=>{let b=document.createElement("button");b.type="button";b.className="drop-slot";b.textContent="جای "+fa(i+1);b.onclick=()=>{if(t._active===null)return;const token=t._tokens[t._active];const previous=t._placed.indexOf(token);if(previous>=0)t._placed[previous]="";t._placed[i]=token;t._active=null;drawSlots();pool.querySelectorAll("button").forEach(x=>x.classList.remove("selected"))};slots.appendChild(b)});
+   function drawSlots(){[...slots.children].forEach((b,i)=>{b.textContent=t._placed[i]?persianize(t._placed[i]):"جای "+fa(i+1);b.classList.toggle("filled",!!t._placed[i])});pool.querySelectorAll("button").forEach((b,i)=>{b.disabled=t._placed.includes(t._tokens[i])})}
+   $("clearPuzzle").onclick=()=>{t._placed=Array(t._tokens.length).fill("");t._active=null;drawSlots();pool.querySelectorAll("button").forEach(b=>{b.disabled=false;b.classList.remove("selected")})};
+ }
+ if(t.kind==="match"){area.innerHTML='<div class="row"><div><b>عبارت‌ها</b><div id="lefts"></div></div><div><b>پاسخ‌ها</b><div id="rights"></div></div></div><p id="matchMsg" class="muted">یک عبارت و سپس پاسخ آن را انتخاب کن.</p>';t._right=shuffle(t.right.map((v,i)=>({v,i})));t._leftPick=null;t._pairs={};t.left.forEach((v,i)=>{let b=document.createElement("button");b.className="tile";b.textContent=persianize(v);b.onclick=()=>{t._leftPick=i;$("lefts").querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};$("lefts").appendChild(b)});t._right.forEach(o=>{let b=document.createElement("button");b.className="tile";b.innerHTML=typeset(o.v);b.onclick=()=>{if(t._leftPick!==null){t._pairs[t._leftPick]=o.i;$("matchMsg").textContent="اتصال ثبت شد؛ مورد بعدی را انتخاب کن.";$("lefts").children[t._leftPick].classList.add("done");b.classList.add("done");t._leftPick=null}};$("rights").appendChild(b)})}
+}
+function normalize(s){return String(s||"").trim().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/٫/g,".").replace(/\s/g,"").replace(/−/g,"-")}
+function makeRemedialQuestion(){
+ const a=remedialAttempt;
+ const pick=(arr)=>arr[a%arr.length];
+ const mc=(q,opts,ans,why)=>({q,opts,ans,why});
+ switch(idx){
+  case 0:{const b=pick([2,3,4,5]); const e=pick([2,1,3,2]); const val=Math.pow(b,e);return mc(`حاصل ${P(String(b),"−"+e)} کدام است؟`,[F("1",String(val)),String(val),`−${val}`],0,`توان منفی یعنی معکوس؛ پاسخ ${F("1",String(val))} است.`)}
+  case 1:{const b=pick([2,3,5,2]);const e=pick([4,3,2,5]);return mc(`اگر ${P(String(b),"x")} = ${F("1",String(Math.pow(b,e)))} باشد، x چند است؟`,[`−${e}`,String(e),`−${e-1}`],0,`چون ${P(String(b),String(e))} برابر ${Math.pow(b,e)} است، توان منفی ${e} معکوس آن را می‌سازد؛ پس x=−${e}.`)}
+  case 2:{const vals=[["0٫0003","3","−4"],["0٫00008","8","−5"],["0٫000056","5٫6","−5"],["0٫0009","9","−4"]];const [n,c,e]=pick(vals);return mc(`نماد علمی ${n} کدام است؟`,[`${c} × ${P("10",e)}`,`${c} × ${P("10",e.replace("−",""))}`,`0٫${c} × ${P("10",e)}`],0,`${n} = ${c} × ${P("10",e)}؛ ضریب باید بین 1 و 10 باشد.`)}
+  case 3:{const sets=[["0٫3، 0٫03، 0٫33","0٫03، 0٫3، 0٫33"],["0٫6، 0٫06، 0٫66","0٫06، 0٫6، 0٫66"],["0٫25، 0٫05، 0٫5","0٫05، 0٫25، 0٫5"],["0٫4، 0٫14، 0٫04","0٫04، 0٫14، 0٫4"]];const [q,correct]=pick(sets);return mc(`از کوچک به بزرگ مرتب کن: ${q}`,[correct,correct.split("، ").reverse().join("، "),q],0,"ارزش مکانی رقم‌ها را از چپ به راست مقایسه کن.")}
+  case 4:{const n=pick([125,-64,216,-343]);const r=Math.round(Math.sign(n)*Math.pow(Math.abs(n),1/3));return mc(`ریشه سوم ${n<0?"−"+fa(Math.abs(n)):fa(n)} کدام است؟`,[fa(r),fa(-r),fa(r*2)],0,`چون ${fa(r)} به توان 3 برابر ${fa(n)} است، پاسخ ${fa(r)} است.`)}
+  case 5:{const sets=[["2² = 4، 3² = 9، 10⁻¹ = 0٫1","4، 9، 0٫1"],["2³ = 8، 5² = 25، 10⁻² = 0٫01","8، 25، 0٫01"],["3² = 9، 2⁴ = 16، 10⁻¹ = 0٫1","9، 16، 0٫1"],["4² = 16، 3³ = 27، 10⁻² = 0٫01","16، 27، 0٫01"]];const [q,c]=pick(sets);return mc(`پاسخ‌های عبارت‌ها به‌ترتیب کدام است؟ ${q}`,[c,c.split("، ").reverse().join("، "),"2، 3، 4"],0,"هر عبارت را جداگانه حساب کن و پاسخ‌ها را به همان ترتیب بنویس.")}
+  case 6: case 10:{const b=pick([3,4,5,2]),m=pick([6,7,5,8]),n=pick([2,3,1,5]);const d=m-n;return mc(`حاصل ${P(String(b),String(m))} ÷ ${P(String(b),String(n))} کدام است؟`,[P(String(b),String(d)),P(String(b),String(m+n)),P(String(b),String(m*n))],0,`در تقسیم توان‌های هم‌پایه، توان‌ها کم می‌شوند: ${m}−${n}=${d}.`)}
+  case 7: case 14:{const n=pick([121,169,225,289]);const r=Math.round(Math.sqrt(n));return mc(`ریشه دوم اصلی ${fa(n)} کدام است؟`,[fa(r),fa(-r),fa(r*2)],0,`${fa(r)} × ${fa(r)} = ${fa(n)}؛ ریشه دوم اصلی نامنفی است.`)}
+  case 8: case 18:{const n=pick([2,3,7,10]);return mc(`برای گویا کردن مخرج ${F("1",R("",String(n)))} در چه چیزی ضرب می‌کنیم؟`,[F(R("",String(n)),R("",String(n))),F(R("",String(n+1)),R("",String(n+1))),String(n)],0,`صورت و مخرج را در ${R("",String(n))} ضرب می‌کنیم تا مخرج برابر ${n} شود.`)}
+  case 9:{const r=pick([2,4,-3,5]);const n=r*r*r;return mc(`اگر ∛x = ${r<0?"−"+fa(-r):fa(r)} باشد، x چند است؟`,[fa(n),fa(r*r),fa(n*2)],0,`دو طرف را به توان 3 می‌رسانیم: x = ${r}³ = ${n}.`)}
+  case 11:{const b=pick([2,3,4,5]),m=pick([2,3,4,2]),n=pick([3,2,2,4]),e=m*n;return mc(`حاصل (${P(String(b),String(m))}) به توان ${fa(n)}، به صورت یک توان از ${fa(b)} کدام است؟`,[P(String(b),String(e)),P(String(b),String(m+n)),P(String(b),String(m))],0,`در توانِ توان، توان‌ها ضرب می‌شوند: ${m}×${n}=${e}.`)}
+  case 12:{const vals=[["320000","3٫2","5"],["4500000","4٫5","6"],["81000","8٫1","4"],["670000","6٫7","5"]];const [n,c,e]=pick(vals);return mc(`نماد علمی ${n} کدام است؟`,[`${c} × ${P("10",e)}`,`${c} × ${P("10","−"+e)}`,`6${P("10",e)}`],0,`${n} = ${c} × ${P("10",e)}.`)}
+  case 13:{const k=pick([2,3,4,5]),m=pick([5,2,3,4]);return mc(`حاصل ${k}${R("", "5")} + ${m}${R("","5")} کدام است؟`,[`${k+m}${R("","5")}`,`${k*m}${R("","5")}`,`${k+m}${R("","10")}`],0,`رادیکال‌ها هم‌نوع‌اند؛ ضریب‌ها جمع می‌شوند: ${k}+${m}=${k+m}.`)}
+  case 15:{const b=pick([2,3,4,5]);const vals=[`${b}¹، ${b}³، ${b}²، ${b}⁴`,` ${b}²، ${b}⁴، ${b}¹، ${b}³`,` ${b}⁴، ${b}³، ${b}²، ${b}¹`];const c=`${b}¹، ${b}²، ${b}³، ${b}⁴`;return mc(`توان‌ها را از کوچک به بزرگ مرتب کن: ${pick(vals)}`,[c,`${b}⁴، ${b}³، ${b}²، ${b}¹`,`${b}²، ${b}¹، ${b}³، ${b}⁴`],0,"چون پایه بزرگ‌تر از 1 است، هرچه توان بیشتر باشد مقدار بزرگ‌تر است.")}
+  case 16:{const sets=[["2³، 3²، 5²","8، 9، 25"],["2⁴، 3³، 4²","16، 27، 16"],["5²، 2⁵، 3²","25، 32، 9"],["4²، 2³، 3³","16، 8، 27"]];const [q,c]=pick(sets);return mc(`مقدار توان‌ها به‌ترتیب کدام است؟ ${q}`,[c,c.split("، ").reverse().join("، "),"4، 6، 9"],0,"هر توان را محاسبه کن و پاسخ‌ها را به همان ترتیب قرار بده.")}
+  case 17:return mc("کدام تساوی درست است؟",[ "6 + 2 = 8","6 + 3 = 8","5 + 2 = 9"],0,"ابتدا جمع را انجام بده و سپس دو طرف تساوی را مقایسه کن.");
+  case 19:{const e=pick([2,3,4,1]);return mc(`عدد اعشاری متناظر با ${P("10","−"+e)} کدام است؟`,["0٫"+ "0".repeat(e-1)+"1",`10${"0".repeat(e)}`,"0٫1"],0,`10 به توان منفی ${e} یعنی یک تقسیم بر 10 به توان ${e}.`)}
+  default:return remedials[0];
+ }
+}
+function showRemedial(){
+ const previous=$("remedialBlock");if(previous)previous.remove();
+ const r=makeRemedialQuestion();
+ let html='<div id="remedialBlock" style="margin-top:14px;padding-top:12px;border-top:1px solid #cbd5e1"><b>سؤال جبرانی '+fa(remedialAttempt+1)+' از 4؛ هم‌هدف با سؤال اصلی</b><p>'+r.q+'</p><div id="remedialOptions"></div><p id="remedialFeedback" class="muted"></p></div>';
+ $("feedback").insertAdjacentHTML("beforeend",html);
+ const box=$("remedialOptions");
+ shuffle(r.opts.map((v,i)=>({v,i}))).forEach(o=>{
+   const btn=document.createElement("button");btn.type="button";btn.className="choice";btn.innerHTML=typeset(o.v);
+   btn.onclick=()=>{
+     if(remedialDone)return;
+     box.querySelectorAll("button").forEach(b=>b.disabled=true);
+     if(o.i===r.ans){
+       remedialDone=true;
+       $("remedialFeedback").innerHTML='<b style="color:var(--green)">آفرین؛ این سؤال مشابه را درست حل کردی.</b> '+r.why;
+       $("nextBtn").classList.remove("hide");
+     }else{
+       remedialAttempt++;
+       if(remedialAttempt<4){
+         $("remedialFeedback").innerHTML='<span style="color:var(--red)">این پاسخ درست نیست؛ یک سؤال تازه با همین هدف می‌آید.</span>';
+         remedialAttempt=0;remedialDone=false;showRemedial();
+       }else{
+         remedialDone=true;
+         $("remedialFeedback").innerHTML='<span style="color:var(--red)">چهار سؤال جبرانی را هم اشتباه پاسخ دادی.</span><br><b>پاسخ و یادآوری:</b> '+r.why;
+         $("nextBtn").classList.remove("hide");
+       }
+     }
+   };
+   box.appendChild(btn);
+ });
+}
+function check(){
+ if(answered)return;const t=tasks[idx];let ok=false;
+ if(t.kind==="choice")ok=t._pick===t.ans;
+ if(t.kind==="input")ok=normalize($("typed").value)===t.ans;
+ if(t.kind==="scientific")ok=Math.abs(Number(normalize($("coef").value))-Number(t.coef))<0.000001&&normalize($("power").value)===t.power;
+ if(t.kind==="sort")ok=selection.join("|")===t.sorted.join("|");
+ if(t.kind==="puzzle")ok=t._placed.join("|")===(t.puzzleTarget||["۳","+","۲","=","۵"]).join("|");
+ if(t.kind==="match")ok=t.left.every((_,i)=>t._pairs[i]===t.pairs[i]);
+ answered=true;
+ $("feedback").classList.remove("hide");
+ if(ok){
+   score+=4;$("feedback").innerHTML='<b style="color:var(--green)">آفرین! پاسخ درست است؛ ۴ امتیاز گرفتی.</b>';
+   $("nextBtn").classList.remove("hide");
+ }else{
+   score=Math.max(0,score-1);
+   $("feedback").innerHTML='<b style="color:var(--red)">پاسخ درست نیست؛ ۱ امتیاز کم شد.</b><br><b>آموزش و بررسی:</b> '+typeset(t.ex||"قاعده را دوباره بررسی کن.")+'<br>';
+   $("checkBtn").classList.add("hide");
+   showRemedial();
+ }
+ $("score").textContent=fa(score);
+ $("checkBtn").classList.add("hide");
+}
+function next(){idx++;if(idx>=tasks.length){$("game").style.display="none";$("finish").classList.remove("hide");$("resultText").textContent=student+" از کلاس "+klass+"، امتیاز شما "+fa(score)+" از ۸۰ است. همهٔ هدف‌های فصل در این بازی پوشش داده شد."}else render()}
+function startGame(){student=$("studentName").value.trim();klass=$("studentClass").value.trim();if(!student||!klass){$("feedback").textContent="لطفاً نام و کلاس را کامل وارد کن.";$("feedback").classList.remove("hide");return;} $("who").textContent=student+" | کلاس "+klass;$("start").style.display="none";$("game").style.display="block";render();window.scrollTo(0,0);}
+$("startBtn").addEventListener("click",startGame);
+$("checkBtn").addEventListener("click",check);$("nextBtn").addEventListener("click",next);
+})();
+</script>
+</body></html>
